@@ -24,7 +24,7 @@ nav a { margin-right: 12px; }
 <body><main>
 <h1>Aiguille</h1>
 <p>Camera card to rough cut, on your Mac. Put the card in and walk away.</p>
-<nav><a href="#install">Install</a><a href="#setup">Setup</a><a href="#everyday">Everyday use</a><a href="#where">Where things are</a><a href="#trouble">Troubleshooting</a></nav>
+<nav><a href="#install">Install</a><a href="#setup">Setup</a><a href="#everyday">Everyday use</a><a href="#library">Library and tidy</a><a href="#where">Where things are</a><a href="#trouble">Troubleshooting</a></nav>
 
 <p>When a camera card goes in, Aiguille copies it to your footage drive and checks every file, then (each step can be
 switched off) sorts the clips into folders, types out what people say, lines up the cameras and sound recorder,
@@ -90,23 +90,71 @@ there. Press <b>Save</b>.</p>
 <table>
 <tr><td>Copy card now</td><td>Copies a card that's in, if the watcher missed it or is off</td></tr>
 <tr><td>Sync latest shoot / Build rough cut of latest shoot</td><td>Redo those steps, e.g. after adding a card</td></tr>
+<tr><td>Library</td><td>Every drive's clips, search, duplicates, tidy (section 4)</td></tr>
 <tr><td>Card watcher</td><td>Ticked = cards are copied by themselves</td></tr>
 <tr><td>Open at login</td><td>Show the mountain when you log in (copying works without it)</td></tr>
 <tr><td>Show log</td><td>Everything Aiguille did, in plain English</td></tr>
 </table>
 
-<h2 id="where">4. Where things are</h2>
+<h2 id="library">4. Library: every drive, search, duplicates, tidy</h2>
+<p>Open Aiguille and choose <b>Library</b> (or mountain &gt; <b>Library</b>). It's part of Aiguille Sort.</p>
+<h3>Add your drives</h3>
+<p>Press <b>Add a drive or folder…</b> and pick your footage drive, an old backup drive or any folder. Aiguille reads it
+(it never changes anything) and remembers every clip: where it is, the shoot, the date, the camera, how long it is and its
+picture size. The first look at a big drive takes a while; after that <b>Look again</b> is quick, because files it already
+knows aren't read again, even if they moved. The catalogue stays on your Mac, so you can search a drive that's in a drawer:
+it tells you which drive to plug in.</p>
+<h3>Search</h3>
+<p>Type it the way you'd say it: <i>Alps drone footage</i>, <i>interviews 2025</i>, <i>iPhone August</i>, <i>4K slow motion</i>.
+It looks at folder and file names, the camera (drone, iPhone, FX3, GoPro…), dates, what Sort decided (Interviews, B-roll…)
+and, for transcribed clips, the words people said. To make an old shoot searchable by its words, press <b>Show folders</b>
+on a drive and <b>Make searchable</b> next to the shoot: Aiguille Sort suggests folders (nothing moves) and Aiguille
+Transcribe types out what's said. You can also ask Claude Code: <i>"where's the Alps drone footage?"</i></p>
+<h3>Duplicates</h3>
+<p>Clips that are in more than one place (on two drives, or twice on one) are listed, with how much space the extra
+copies take. They're the same size and have the same "fingerprint" (Aiguille reads the start, middle and end of each);
+<b>Check them in full</b> compares every byte of the copies that are plugged in. Aiguille never deletes anything: delete the
+copy you don't want yourself, in Finder.</p>
+<h3>Tidy a drive into your folder layout</h3>
+<ol>
+<li>Press <b>Make a tidy plan</b> on a drive. Nothing moves. The plan shows each group of clips and where it would go,
+  using your folder names (Settings &gt; Folder names). <b>Open the full plan</b> shows it as a text file.</li>
+<li>A copy of a camera card moves <b>whole</b> (its proxies, XML and drone flight files stay with it). Loose clips move in
+  groups: same folder, same day, same camera, each with its sidecar files. Two clips with the same name go into separate
+  card folders, so nothing is ever overwritten.</li>
+<li>Already sorted your footage into your own subfolders (MTB, Drone, Interviews…)? Tick <b>Keep my own subfolders</b>
+  before making the plan: each folder then moves whole and is only renamed to your layout (e.g. "2025-08-03 Alps 25"),
+  with everything inside it exactly as it was.</li>
+<li><b>Left alone</b>: folders with an edit project (DaVinci Resolve, Premiere, Final Cut, After Effects…) or other work
+  (Photoshop, documents…), because moving their footage would break the project; shoots Aiguille made; exports and
+  renders. To tidy one of those folders anyway, tick <b>include in tidy</b> next to it (Show folders) and make the plan
+  again.</li>
+<li>Happy with it? Press <b>OK, tidy now…</b> and then <b>Yes, tidy now</b>. Changed your mind later? <b>Undo</b> puts every
+  file back where it was.</li>
+</ol>
+<div class="box"><b>Why it's safe.</b> On the same drive, each move is a rename: it's instant, nothing is copied, and a
+file is either in its old place or its new one, never half-written. Every move is written down first, so if the drive is
+unplugged or the Mac sleeps part-way, pressing OK again carries on, and Undo still puts everything back. Moving to
+<i>another</i> drive (from Claude Code or Terminal: <code>aiguille tidy plan "/Volumes/Old" --to "/Volumes/New"</code>)
+copies each file, reads the copy back and compares it, and only then puts the original in the old drive's Trash, so it
+can still be got back until you empty the Trash.</div>
+<p><b>After a tidy</b>, a DaVinci Resolve project that used the moved clips shows them as offline: select them in the Media
+Pool, right-click &gt; <b>Relink Selected Clips…</b> and choose the new folder; Resolve finds the rest.</p>
+
+<h2 id="where">5. Where things are</h2>
 <table>
 <tr><td>Your shoots</td><td>On your footage drive, named as you chose in setup</td></tr>
 <tr><td>In each shoot</td><td><i>Aiguille summary.txt</i> (what happened), each card copied exactly as it was plus a checksum list,
   <i>Transcripts</i>, <i>Aiguille Sync.txt</i>, <i>Aiguille Grade</i> (LUTs), <i>Aiguille Rough Cut</i></td></tr>
 <tr><td>A copy that failed</td><td>Marked <i>INCOMPLETE, don't use</i>. Never reused or deleted.</td></tr>
+<tr><td>Library and tidy plans</td><td>~/Library/Application Support/Aiguille/Library (the catalogue, and each tidy plan with
+  its list of moves)</td></tr>
 <tr><td>Settings</td><td>~/Library/Application Support/Aiguille/settings.json (use the Settings window instead)</td></tr>
 <tr><td>Log</td><td>~/Library/Logs/Aiguille/Aiguille.log (mountain &gt; Show log)</td></tr>
 <tr><td>AI models</td><td>~/.cache/huggingface (shared with other apps that use them)</td></tr>
 </table>
 
-<h2 id="trouble">5. Troubleshooting</h2>
+<h2 id="trouble">6. Troubleshooting</h2>
 <h3>"Aiguille can't be opened" / "unidentified developer" / "damaged"</h3>
 <p>See step 4 of Install: System Settings &gt; Privacy &amp; Security &gt; Open Anyway. If it says <i>damaged</i>,
 drag Aiguille into Applications first and open it from there.</p>
