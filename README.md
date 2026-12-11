@@ -23,6 +23,6 @@ Then: plug in your footage drive, put a card in, and wait for the notification.
 
 ## Help
 
-The full guide is in the app (mountain icon in the menu bar → Help) and here: [Aiguille guide](https://htmlpreview.github.io/?https://github.com/lksfocus/aiguille-app/blob/main/Aiguille%20guide.html) (or download `Aiguille guide.html` above and open it).
+The full user guide comes inside the download (`Aiguille guide.html`) and is in Aiguille's menu. It's also here: [Aiguille guide.html](Aiguille%20guide.html) (click it, then *Download raw file*, and open it).
 
 Made by LKS Focus. Aiguille, after the needle peaks around Mont Blanc, is pronounced "ay-gwee".
